@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outils de Diagnostic Support Technique</title>
+    <style>
+        /* Styles de Base (Basic CSS) */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        /* Barre de Recherche */
+        .search-bar {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .search-bar input[type="text"] {
+            padding: 10px;
+            width: 80%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        /* Onglets (Tabs) */
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 15px;
+        }
+        .tab-button {
+            background-color: #eee;
+            border: none;
+            padding: 12px 10px; /* تم تقليل الـ Padding هنا لاستيعاب اسم التبويب الجديد */
+            cursor: pointer;
+            font-size: 16px; /* تم تقليل حجم الخط لاستيعاب اسم التبويب الجديد */
+            font-weight: bold;
+            flex-grow: 1;
+            text-align: center;
+            transition: background-color 0.3s, color 0.3s;
+            white-space: nowrap; /* منع انقسام النص */
+        }
+        .tab-button:hover {
+            background-color: #ddd;
+        }
+        .tab-button.active {
+            background-color: #007bff;
+            color: white;
+            border-bottom: 3px solid #0056b3;
+        }
+        /* Contenu de l'Onglet - FLEXBOX */
+        .tab-content {
+            display: none;
+            padding: 0;
+        }
+        .tab-content.active {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        /* Modèle de Problème (Template) */
+        .issue-template {
+            border: 1px solid #007bff;
+            padding: 15px;
+            margin-bottom: 0;
+            border-radius: 6px;
+            background-color: #eaf4ff;
+            /* Flexbox item properties for 3 columns on wide screens */
+            width: calc(33.333% - 10px);
+            min-width: 300px;
+            box-sizing: border-box;
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 900px) {
+            .issue-template {
+                width: calc(50% - 7.5px);
+            }
+        }
+        @media (max-width: 600px) {
+            .issue-template {
+                width: 100%;
+            }
+        }
+
+        .issue-template h3 {
+            margin-top: 0;
+            color: #0056b3;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+            cursor: pointer;
+        }
+        .template-details {
+            display: none;
+            white-space: pre-wrap;
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+            border-left: 4px solid #007bff;
+        }
+        /* Nouveau style pour le texte du modèle */
+        .template-details .template-text {
+            display: block; /* S'assurer que le texte est bien formaté */
+            text-align: right; /* لمحاذاة النص باللغة العربية */
+            direction: rtl; /* لتحديد اتجاه النص من اليمين لليسار */
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .template-details .copy-button {
+            display: block;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .template-details .copy-button:hover {
+            background-color: #218838;
+        }
+        .highlight {
+            background-color: yellow;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 style="text-align: center; color: #007bff;">Outils de Diagnostic Support Technique</h1>
+    </header>
+
+    <div class="search-bar">
+        <input type="text" id="searchInput" onkeyup="filterTemplates()" placeholder="Rechercher un problème (Ex: Pas de synchronisation)...">
+    </div>
+    
+    <div class="tabs">
+        <button class="tab-button active" onclick="openTab(event, 'adsl')">ADSL</button>
+        <button class="tab-button" onclick="openTab(event, 'ftth')">FTTH</button>
+        <button class="tab-button" onclick="openTab(event, 'idar_duo')">IDAR DUO</button>
+        <button class="tab-button" onclick="openTab(event, 'modification')">MODIFICATION</button>
+        <button class="tab-button" onclick="openTab(event, 'discours')">DISCOURS</button> </div>
+
+    <div id="adsl" class="tab-content active">
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pas de synchronisation</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Pas de synchronisation
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée : Non
+Incidents réseau : Non
+Redémarrage : Oui
+Factory Reset : Oui
+CPE synchronisé : Non
+Synchronisé sur NA : Non
+Câblage conforme : Oui
+@MAC:
+Client informer sur la caution de 300DH
+et que la durée max du pack dépannage est 45 j
+et informer aussi de rendre le pack après 15j max du résolution de son problème .
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pertes de synchronisation</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Pertes de synchronisation	
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+Incidents réseau : Non
+Alimentation stable : Oui
+Présence d’interférences : Non
+Redémarrage : Oui
+Factory Reset : Oui
+Câblage conforme : Oui
+@MAC:
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Débit de synchronisation non conforme</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Débit de synchronisation non conforme	
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+Incidents réseau : Non
+Ligne synchronisée : Oui
+CPE joignable sur ACS : Oui
+Atténuation de la ligne :
+Débit de la ligne :
+Historique des connexions (Network Analyzer) durant les derniers 48 heures : non conforme
+Câblage conforme : Oui
+Redémarrage : Oui
+Factory Reset : Oui
+@MAC:
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pas connexion DATA</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Pas de connexion DATA
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée : Non
+Incidents réseau : Non
+Ligne synchronisée : Oui
+Broadband rouge : Oui
+CPE joignable sur ACS : Oui
+Data Up sur ACS : Non
+Redémarrage : Oui
+Factory Reset : Oui
+Client informer sur la caution de 300DH
+et que la durée max du pack dépannage est 45 j
+et informer aussi de rendre le pack après 15j max du résolution de son problème .
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+NB : Client confirmé que CPE synchronisé mais en ACS désynchronisé
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pas de connexion LAN (Ethernet)</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Pas de connexion LAN (Ethernet)
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+Alimentation stable : Oui
+Synchronisation stable : Oui
+Connexion Data stable : Oui
+Connexion sur autre port : NOK
+Connexion avec un autre câble : NOK
+Test sur 2éme terminal : NOK
+Redémarrage : Oui
+Factory Reset : Oui
+Client informer sur la caution de 300DH
+et que la durée max du pack dépannage est 45 j
+et informer aussi de rendre le pack après 15j max du résolution de son problème .
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pas de connexion WLAN (wifi)</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Pas de connexion WLAN (wifi)	
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+Alimentation stable : Oui
+Synchronisation stable : Oui
+Connexion Data stable : Oui
+Présence d’interférences : Non
+Wifi activé sur équipement client : Oui
+Wifi activé sur CPE : Oui/Non
+Changement de canal : Oui
+Distance entre CPE et terminal client :
+Test sur 2éme terminal : NOK
+Redémarrage : Oui
+Factory Reset : Oui
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Déconnexion DATA</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Déconnexion DATA	
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+Incidents réseau : Non
+Alimentation stable : Oui
+Synchronisation stable : Oui
+Broadband devient rouge lors du problème : Oui
+Câblage conforme : Oui
+Redémarrage : Oui
+Factory Reset : Oui
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Déconnexion en Wifi</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Déconnexion en Wifi
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+Alimentation stable : Oui
+Synchronisation stable : Oui
+Connexion Data stable : Oui
+Présence d’interférences : Non
+Changement de canal : Oui
+Distance entre CPE et terminal client :
+Test sur 2éme terminal : NOK
+Redémarrage : Oui
+Factory Reset : Oui
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Déconnexion en filaire (LAN)</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Déconnexion en filaire (LAN)	
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+Alimentation stable : Oui
+Synchronisation stable : Oui
+Connexion Data stable : Oui
+Connexion sur autre port : NOK
+Connexion avec un autre câble : NOK
+Redémarrage : Oui
+Factory Reset : Oui
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pas de navigation</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Pas de navigation
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée : Non
+Incidents réseau : Non
+Ligne synchronisée : Oui
+CPE joignable sur ACS : Oui
+Data Up sur ACS : Oui
+Navigation OK sur les autres modes de connexion (wifi et lan) : Non
+Ping OK entre PC et CPE : Oui
+Est-ce que le Ping entre PC et une Gateway internet passe :
+Test sur 2éme terminal : NOK/NA
+Redémarrage : Oui
+Factory Reset : Oui
+Client informer sur la caution de 300DH
+et que la durée max du pack dépannage est 45 j
+et informer aussi de rendre le pack après 15j max du résolution de son problème .
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">ligne permutée</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // ligne permutée	
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée : Non
+Incidents réseau : Non
+Est-ce que le CPE est synchronisée :
+Est-ce que le Port DSLAM est Synchronisé :
+Est-ce que le CPE est joignable sur ACS :
+Redémarrage : Oui
+Factory Reset : Oui
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Lenteur de navigation local</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Lenteur de navigation local
+*Nom et Prénom :
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Incidents réseau : Non
+Ligne synchronisée : Oui
+CPE joignable sur ACS : Oui
+Ethernet Ports : Est-ce-que le client utilise un équipement en RJ 45 si oui préciser l’équipement connecté
+Paramètre de synchronisation non conforme (atténuation par rapport au débit) : Non
+Câblage conforme : Oui
+Redémarrage : Oui
+Factory Reset : Oui
+Test de débit en Wifi :
+Test de débit par câble :
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">changement de CPE</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // changement de CPE
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Panne électrique : Non
+Prise électrique opérationnelle : Oui
+Pas de rallonge électrique : Oui
+Redémarrage : Oui
+Factory Reset : Oui
+Cause et motif du changement : (Statut rouge ou CPE ne s’allume pas)
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">CPE injoignable</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // CPE injoignable
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée : Non
+Incidents réseau : Non
+Ligne synchronisée : Oui
+CPE joignable sur ACS : Non
+Redémarrage : Oui
+Factory Reset : Oui
+Synchronisé sur NA : Oui
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pas d’accès voix</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Pas d’accès voix
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée : Non
+Incidents réseau : Non
+Etat du voyant voix :
+Est-ce que le compte voix est enregistré sur l’ACS :
+Réinitialisation session voix sur ACS : NOK
+Redémarrage : Oui
+Factory Reset : Oui
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Problème d’émission/réception voix</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Problème d’émission/réception voix
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée/solde insuffisant : Non
+Incidents réseau : Non
+Etat de voyant voix : OK
+Compte voix enregistré sur ACS : Oui
+Présence tonalité : Oui
+Test avec un autre téléphone : NOK/NA
+Problème restrictions : Non
+Redémarrage : Oui
+Factory Reset : Oui
+Horodatage d’appels :
+Appelant :
+Appelé :
+Heure de l’appel :
+Message d’erreur ou nature du problème :
+Commentaire :
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Problème au niveau de la messagerie</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Problème au niveau de la messagerie
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée : Non
+Incidents réseau : Non
+Accès depuis l’ADSL inwi : Oui
+Navigation opérationnelle : Oui
+CPE joignable sur ACS : Oui
+Accès depuis le webmail : Non opérationnel
+Nature du problème : Authentification/Envoi des emails/réception des emails
+Message d’erreur :
+Horodatage pour les problèmes d’envoi/réception :
+Adresse de l’expéditeur :
+Adresse de réception :
+Date et heure d’envoi de l’email :
+Message d’erreur :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Problème l’adresse IP</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Problème l’adresse IP
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée : Non
+Incidents réseau : Non
+Navigation opérationnelle : Oui
+Adresse activée sur CRM : Oui
+Adresse réservée sur le CPE : Oui
+Nature du problème :
+Résultat du Ping vers une Gateway internet :
+Résultat de la trace route vers une Gateway internet.
+Message d’erreur :
+Commentaire :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pas d’accès wifi Com</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Pas d’accès wifi Com
+*Nom et Prénom:
+Ligne suspendue/résiliée : Non
+Incidents réseau : Non
+Navigation opérationnelle : Oui
+Wifi com activée sur CRM : Oui
+Nature du problème :
+Message d’erreur :
+Heure du test :
+Commentaire :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+    </div>
+
+    <div id="ftth" class="tab-content">
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Coupure de fibre</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Coupure de fibre
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+ligne suspendue/résiliée : non
+incident réseau : non
+voyant PON éteint : oui
+voyant LOS clignote en rouge : oui
+câblage conforme :
+redémarrage : oui
+pack dépannage proposé, et le client est informé de la caution 300dh et la restitution 15 jours
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pas d'authentification</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Pas d'authentification
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+ligne suspendue/résiliée : non
+incident réseau : non
+voyant PON clignote en vert : oui
+voyant LOS etaint : oui
+redémarrage : oui
+pack dépannage proposé, et le client est informé de la caution 300dh et la restitution 15 jours
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pas de connexion DATA</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Pas de connexion DATA
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+ligne suspendue/résiliée : non
+incident réseau : non
+voyant PON en vert : oui
+voyant LOS éteint: oui
+data up sur l'ONT : non
+redémarrage : oui
+pack dépannage proposé, et le client est informé de la caution 300dh et la restitution 15 jours
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pas de connexion LAN</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Pas de connexion LAN
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+alimentation stable : oui
+connexion data stable : oui
+switch activé : oui
+LAN activé sur le VLAN 1141 : oui
+connexion sur autre port :
+connexion avec un autre câble : oui
+test sur un 2 ème terminal : NOK/NA
+redémarrage : oui
+pack dépannage proposé, et le client est informé de la caution 300dh و la restitution 15 jours
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pas de connexion WLAN</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Pas de connexion WLAN
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+alimentation stable : oui
+connexion data stable : oui
+connexion wifi établie :
+wifi activé au niveau du VLAN 1141 : oui
+changement de canal et modulation : oui
+test sur un 2 ème terminal : NOK/NA
+redémarrage : oui
+pack dépannage proposé, et le client est informé de la caution 300dh و la restitution 15 jours
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pas de navigation</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Pas de navigation
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+ligne suspendue/résiliée : non
+incident réseau : non
+voyant PON en vert : oui
+voyant LOS éteint: oui
+data up sur l'ONT : non
+navigation OK sur les autres mode de connexion ( wi-fi et LAN) : non
+ping ok entre PC et CPE : oui
+est-ce que le ping passe entre PC et Gateway internet :
+test sur 2 ème terminal : NOK/NA
+redémarrage : oui
+pack dépannage proposé, et le client est informé de la caution 300dh و la restitution 15 jours
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pertes de paquet</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Pertes de paquet
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+ligne suspendue/résiliée : non
+incident réseau : non
+voyant PON en vert : oui
+voyant LOS éteint: oui
+data up sur l'ONT : oui
+pas de téléchargement en cours : non
+navigation OK sur les autres mode de connexion ( wi-fi et LAN) : non
+ping ok entre PC et CPE : oui
+est-ce que le ping passe entre PC et Gateway internet :oui
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Lenteur de navigation</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Lenteur de navigation
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+incident réseau : non
+session data up : oui
+le problème se présente en se connectant en wifi et en LAN : oui
+moyenne de temps de réponse du ping entre PC et une Gateway du CPE :
+moyenne de temps de réponse du ping entre PC et une Gateway internet :
+test sur 2 ème terminal : NOK/NA
+redémarrage : oui
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Lenteur de navigation local</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Lenteur de navigation local
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+incident réseau : non
+session data up : oui
+le problème se présente en se connectant en wifi et en LAN : oui
+moyenne de temps de réponse du ping entre PC et une Gateway du CPE :
+test sur 2 ème terminal : NOK/NA
+redémarrage : oui
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Atténuation non conforme</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Atténuation non conforme
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+incident réseau : non
+atténuation non conforme : oui
+valeur de l’atténuation sur l'ONT :
+câblage conforme :
+redémarrage : oui
+Client informé que 80% des problèmes sont résolu dans 48h ouvrable
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Déconnexion ONT</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Déconnexion ONT
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+incident réseau : non
+alimentation stable : oui
+LON et PON clignotent deux fois par seconde : oui
+valeur du RX au niveau de l'ONT :
+câblage conforme :
+redémarrage : oui
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Changement d'ONT</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Changement d'ONT
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+équipement sous garantie : oui
+panne sous garantie : oui
+nature de la panne ( détail) :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pas d'accès voix</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Pas d'accès voix
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée/solde insuffisant : Non
+Incidents réseau : Non
+Etat de voyant voix : OK
+Présence tonalité :
+Test avec un autre téléphone : NOK/NA
+connecter sur le port phone 1:oui
+câblage téléphonique conforme:oui
+Redémarrage : Oui
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Problème d'émission/réception voix</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Problème d'émission/réception voix
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée/solde insuffisant : Non
+Incidents réseau : Non
+Etat de voyant voix : OK
+Présence tonalité : Oui
+Test avec un autre téléphone : NOK/NA
+Problème restrictions : Non
+Redémarrage : Oui
+Horodatage d’appels :
+Appelant :
+Appelé :
+Heure de l’appel :
+Message d’erreur ou nature du problème : sans tonalité
+Commentaire :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Problème au niveau de la messagerie ( Email )</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Problème au niveau de la messagerie ( Email )
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée: Non
+Incidents réseau : Non
+accès depuis l'ONT inwi : oui
+navigation opérationnelle : oui
+accès depuis le web mail : non opérationnel
+nature du problème : authentification/ envoi des mails
+message d'erreur :
+horodatage pour les problèmes d'envoi/ réception
+adresse de l’expéditeur :
+adresse de réception :
+date et heure d'envoi de l’émail :
+message d’erreur :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Problème au niveau de l'espace de stockage</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Problème au niveau de l'espace de stockage
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée: Non
+Incidents réseau : Non
+navigation opérationnelle : oui
+espace saturé : non
+nature du problème :
+message d'erreur :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Problème au niveau du NDD</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Problème au niveau du NDD
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée: Non
+Incidents réseau : Non
+navigation opérationnelle : oui
+nature du problème :
+message d'erreur :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">problème SELFCARE</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // problème SELFCARE
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée: Non
+Incidents réseau : Non
+navigation opérationnelle : oui
+compte créer : oui
+nature du problème :
+message d’erreur :
+commentaire :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Problème adresse IP</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Problème adresse IP
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Ligne suspendue/résiliée: Non
+Incidents réseau : Non
+navigation opérationnelle : oui
+adresse activée sur CRM : oui
+adresse réservée sur le CPE : oui
+nature du problème :
+résultat du PING vers une Gateway internet :
+résultat de la trace route vers une Gateway internet :
+message d’erreur :
+commentaire :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Déconnexions Fréquentes</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Déconnexions Fréquentes
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Incidents réseau : Non
+Alimentation stable : Oui
+LOS et PON clignotent deux fois pas seconde : Non
+Valeur du RX au niveau de l’ONT : Conforme
+État de connexion en LAN :
+État de connexion en Wlan :
+Test effectué avec un autre équipement :
+Redémarrage : Oui
+Câblage conforme : Oui
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="idar_duo" class="tab-content">
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Problème D’accès Internet</h3>
+            <div class="template-details">
+<span class="template-text">
+IDAR DUO // Problème D’accès Internet
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+•Identification : OK
+•Demande du Client: Le client réclame Problème D’accès Internet
+•Marque du terminal: HUAWEI / ZTE / TOZED ZLT
+•Ancienneté du dysfonctionnement:
+•Liste des incidents: Pas d’incident déclaré .
+•il se connecte à partir d’un lieu fixe: oui
+•actions faites :
+réinitialisation de la box :
+redémarrage de la box :
+Test croisé: ok
+Changement d'emplacement : ok
+Sav SIM/BOX : OUI
+J'ai invité le client à se rendre en PDV pour vérifier/changer la Box/ sim
+Merci de donner suite
+adresse de client :
+- Quartier :
+- Secteur :
+- BD :
+- Rue :
+- Numéro de maison :
+- Ville :
+- Repère :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">lenteurs de débit internet</h3>
+            <div class="template-details">
+<span class="template-text">
+IDAR DUO // lenteurs de débit internet
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+•Identification : OK
+•Demande du client : Lenteurs de débit
+•Etat de ligne : active
+•Nature de souci : Lenteur de navigation
+•Marque du terminal : HUAWEI / ZTE / TOZED ZLT
+•Ancienneté : 1j
+•Incident réseau: Non / Oui
+•Couverture réseau: 4G
+•Dysfonctionnement : Intermitemps/ permanent
+•action faites :
+reset : ok
+changement d'emplacement : ok
+teste de débit INDOOR:
+test de box+carte sim à l’agence : Oui/ Non
+J'ai invité le client à se rendre en PDV pour vérifier/changer la Box/ sim
+Merci de vérifier et de donner suite.
+*Adresse rurale :
+- Douar :
+- Commune :
+- Région
+- Repère:
+- Axe routière:
+- Ville la plus proche:
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Couverture Réseau DATA</h3>
+            <div class="template-details">
+<span class="template-text">
+IDAR DUO // Couverture Réseau DATA
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+•Demande du Client : problème de couverture réseau DATA Outdoor / indoor
+•Ancienneté de ce problème :
+•Dysfonctionnement : Intermitemps/ permanent
+•Signe DATA : 4G
+•Test croisé : OK
+Adresse Urbaine :
+- Quartier :
+- Secteur :
+- BD :
+- Rue :
+- Numéro de maison :
+- Ville :
+- Repère :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modification" class="tab-content">
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Réhabilitation de ligne</h3>
+            <div class="template-details">
+<span class="template-text">
+ // Réhabilitation de ligne
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+-Authentification :OK
+*Demande du Client : réhabilitation de
+ligne.
+-motif :paiement de facture.
+*Action Apportée : réhabilitation
+effectuée avec succès
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Résiliation</h3>
+            <div class="template-details">
+<span class="template-text">
+ // Résiliation
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Demande client : Résiliation .
+Motif de résiliation : personnelles
+-J’oriente le client vers le PDV menu
+de la CIN pour la confirmation de sa demande.
+-Je l'informe sur le préavis (30
+jours).
+-Client informé qu’il sera facturé
+pendant la durée de préavis.
+-Client informé pour les frais de
+résiliation
+-Je l'informs aussi sur la procédure
+de restitution du matériel (15 jour).
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Problème d’émission des appels voix (Idare)</h3>
+            <div class="template-details">
+<span class="template-text">
+ // Problème d’émission des appels voix (Idare)
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+-Identification: OK
+*Demande du Client : problème
+d’émission d’ap*pels
+-Solde:
+-Ville :
+-Etat de ligne:
+-Liste des incidentsBDC :
+-Ancienneté du problème:
+-Barre de réseau:
+-Destination des appels:
+-Test d’appel au 120:ok
+-Short code#33*0000# et #331*0000#:
+-Test croisé: N° de contact valide :
+Merci de donner la suite
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">changement de MDP</h3>
+            <div class="template-details">
+<span class="template-text">
+ // changement de MDP
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+-Identification : OK
+*Demande du Client : changement de mot
+de passe
+- Marque du terminal :ZTE
+* ACTION : changement de mdp effectué
+avec succès
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">IG (Incident Général)</h3>
+            <div class="template-details">
+<span class="template-text">
+ // IG 
+Numéro de Linge :
+le client est bien informé qu'il a
+impacté par une incident réseau
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">FTTH // Suivi installation</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Suivi installation
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Numéro de commande :
+Nom et prénom :
+Statut : (exemple : Injoignable)
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">FTTH // Annulation de commande</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Annulation de commande
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Numéro de commande :
+Motif d'annulation :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">FTTH // Echec de raccordement</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // Echec de raccordement
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Numéro de commande :
+Nom et prénom :
+Statut : En cours de résolution
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">changement de plans tarifaires</h3>
+            <div class="template-details">
+<span class="template-text">
+ // changement de plans tarifaires
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+-Authentification : OK
+*Demande du Client : changement de
+plan tarifaire
+- Forfait actuel : Offre fibre optique
+20Mbps
+- Forfait de destination : Offre fibre
+optique 100Mbps
+- Frais de migration : 00 dh
+- Accord client : oui
+- Cycle de facturation : 1
+*Action Apportée : migration effectuée
+avec succès.
+*Code Commande :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">ADSL // Retard de dégroupage</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Retard de dégroupage
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Statut de dégroupage :
+Statut de BDD :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">ADSL // Echec de raccordement (Annulation commande)</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Echec de raccordement
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+demande de client: Annulation commande
+ADSL
+Statut de Dégroupage :
+Date de Dégroupage :
+Statut de BDD :
+Invite le client vers PDV pour annuler
+la commande ADSL
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">ADSL // RETENTION HD</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // RETENTION HD
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Offre : ADSL
+Demande client : Résiliation
+d’abonnement.
+Pénalité : oui
+Motif de résiliation : Technique
+Action faite : retard de requête n°:
+//
+=> Client Retenu
+NB :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">FTTH // blocages changement de plans tarifaires</h3>
+            <div class="template-details">
+<span class="template-text">
+FTTH // blocages changement de plans tarifaires
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Numéro de contact :
+Commentaire : Client a effectué une
+demande changement forfait Down sell du 50 Mb/s à 20 Mb/s a .
+voir . Toujours en Statut
+"nouvelle " - ( voire pj )
+Client demande la modification dans le
+bref délai.
+merci de faire le nécessaire
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">ADSL // Retard d'activation</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL // Retard d'activation
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+N° de commande :
+Statut de dégroupage : Mise en service
+Statut de bdd : en cours
+pack Wifi Daba proposé au client
+Le client est invité a patienté
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">ADSL//changement de CPE ( CPE sans voix )</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL//changement de CPE ( CPE sans voix )
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Panne électrique : Non
+Prise électrique opérationnelle : Oui
+Pas de rallonge électrique : Oui
+Redémarrage : Oui
+Factory Reset : Oui
+Cause et motif du changement : CPE
+sans voix
+MAC :
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">ADSL//Résiliation suite déménagement</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL//Résiliation suite déménagement
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+Authentification : Ok
+Action Apportée : client est informe
+par Le dossier doit comprendre pour déménagement :
+· CIN client
+· Justificative d’adresse au nom du
+client sur la nouvelle adresse de logement
+Le client orienté vers l'agence pour
+procédé le parcours de déménagement
+Action faite : J’ai orienté le client
+vers le PDV menu de la CIN pour la confirmation de sa demande.
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">ADSL//Rétention suite résiliation</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL//Rétention suite résiliation
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+Demande client : Résiliation suite au
+problème de
+Motif de résiliation : personnelles
+-J’oriente le client vers le PDV menu
+de la CIN pour la confirmation de sa demande.
+-Je l'informs sur le préavis (30
+jours).
+-Client informé qu’il sera facturé
+pendant la durée de préavis.
+-Client informé pour les frais de
+résiliation
+-Je l'informs aussi sur la procédure
+de restitution du matériel (15).
+le client est non retenue.
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">ADSL//résiliation a tord</h3>
+            <div class="template-details">
+<span class="template-text">
+ADSL//résiliation a tord
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+*Demande du Client: Résiliation à tort
+le client réclame que sa ligne est
+résilié alors qu'il n a pas demandé la résiliation pour sa ligne
+après vérification la ligne sur le BDD
+est en état active
+coté facturation aucune facture n'as
+étai généré
+après même vérification sur CRM aucun
+motif de résiliation
+le client demande l'activation de sa
+ligne
+Merci de vérifier et de donner suite.
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">IDAR DUO//blocage de réhabilitation</h3>
+            <div class="template-details">
+<span class="template-text">
+IDAR DUO//blocage de réhabilitation
+*Nom et Prénom:
+*Numéro de Linge :
+*Numéro de contact :
+*Email :
+demande client : blocage de
+Réhabilitation
+Détail : après vérification tous les
+factures sont payés
+mais le client a un blocage de
+réhabilitation suite les msg d'erreur "Attention ! Cette ligne ne peut
+être réhabilitée.
+Merci d’escalader votre requête au
+Back office.
+merci de voir PJ
+merci de donner la suite
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Retard de résiliation (Migration IDAR à ADSL)</h3>
+            <div class="template-details">
+<span class="template-text">
+ // Retard de résiliation
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+Demande client :Retard de Résiliation
+Client a fait une migration de IDAR à
+ADSL le --/--/2024 mais la ligne IDAR est toujours active alors que la ligne
+ADSL est déjà active depuis --/--/2024
+Merci de faire le nécessaire
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Retard d'achèvement de changement de plan tarifaire (Downsell)</h3>
+            <div class="template-details">
+<span class="template-text">
+ // Retard d'achèvement de changement de plan tarifaire
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+demande : Retard d'activation
+num de commande :
+Demande client : retard d'achèvement
+de changement de plan tarifaire
+cycle : 1
+date de demande de changement :
+NB: le client veux faire le changement
+du plan tarifaire de 349DH vers199 DH mais la commande 08763519 est tjr en
+activation malgré que le changement est déjà fait
+Merci de faire le nécessaire pour
+faire le changement
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Retard d'achèvement commande de dégroupage</h3>
+            <div class="template-details">
+<span class="template-text">
+ // Retard d'achèvement commande de dégroupage
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+Numéro de commande :
+Client a fait une commande le
+23/07/2024 mais sa ligne ne s'affiche pas sur dégroupage même sur SLF
+pack wifi daba proposé
+Merci de prendre en charge .
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+        
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Réclamation Contre PDV</h3>
+            <div class="template-details">
+<span class="template-text">
+ // Réclamation Contre PDV
+*Nom et prénom client :
+*Numéro de ligne:
+*Numéro de contact :
+*Email :
+Demande : Réclamation Contre PDV
+Code d'agence:
+Adresse agence:
+détails:
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="discours" class="tab-content">
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pack Deppanage</h3>
+            <div class="template-details">
+<span class="template-text">
+Pack Deppanage
+
+لي نبغي نقتارح عليكم اسيدي هو ايلا فاتت 24ساعة على الشكاية ديالكم وبقا الاشكال متواصل غتقدرو توجهو لاي وكالة ديال انوي وتستافدو من الباك ديال الديباناج لي هو عبارة على ويفي متنقل . غادي يطلبو منكم فالوكالة رقم الشكاية حاولو تسجلوه عندكم اسيدي …. ،كذلك كايطلبو متكم 300 درهم مجرد ضمانة غير يتعالج الاشكال ديالكم معليكم غير تردوه لنفس الوكالة بحالة جيدة فمدة ديال 15يوم كحد اقصى مور ميتحل الاشكال وهوما بدورهم غيرجعوليك 300درهم ديال الضمانة لي قدمتوليهم, كمعلومة اضافية سيدي هاد الباك كيتوقف من بعد 15يوم, فهاد الحالة ايلا بقات الاشكالية متواصلة معليكم الا تاصلو بينا باش نشغلوه من جديد, وكتكون عندنا الامكانية نعاودو هاد العملية 2 مرات من بعد يكفي انكم تردوه الوكالة باش ترجعو 300درهم ديال الضمانة ديالكم, وحنا بدورنا غنقومو باللازم باش الاشكال ديالكم يتحل فاقرب وقت
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Pack wifi daba</h3>
+            <div class="template-details">
+<span class="template-text">
+Pack wifi daba
+
+تقدرو سيدي تستافدو معنا من واحد الباك ويفي دبا فهاد الايام لي نتوما فالانتضار لي هو عبارة على ويفي متنقل تقدرو تاخدوه من اي وكالة ديال انوي غادي يطلبو منكم فقط 300درهم كضمانة فاش يتفعل ليكم الخط ديالكم حاولو ترجعو الباك الوكالة في حالة جيدة وفمهلة مكتفوتش 15يو من بعد التفعيل باش ترجعو الضمانة لي قدمتو ليهم, وكمعلومة اضافية الفواتير ديال العرض ديالكم غينطلقو ابتداءا من النهار لي خديتيو الباك, فحالة مستفدتوش منو كتخلصو الفواتير ابتداءا من تفعيل الخط ديالكم
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+
+        <div class="issue-template">
+            <h3 onclick="toggleDetails(this)">Escalade délai dépassé</h3>
+            <div class="template-details">
+<span class="template-text">
+Escalade délai dépassé
+
+كنبغي نخبركوم أن الشكاية ديالكم تعالجات من طرف التقنيين ديالنا إلى قامو بالعمليات الازمة عن بعد ولكن مع الأسف الإشكال مازال قائم، فهاد الحالة عنقوم بالتأكيد مرة اخرا على الطلب ديالكم باش تكون المعالجة من التقنيين في المدة ديال 48 ساعة مفتوحة محيت الطلب ديالكم كيحتاج تدخل جديد باش يقومو بالحل ديالو في المدة لي خبرتكوم بيها، وكنعتادر منكم على هاد التأخير
+</span>
+<button class="copy-button" onclick="copyTemplate(this)">Copier le Modèle</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ------------------------------------------------------------------
+    // Fonctions des Onglets (Tab Functionality)
+    // ------------------------------------------------------------------
+    function openTab(evt, tabName) {
+        // Masquer tous les contenus des onglets
+        const tabContent = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < tabContent.length; i++) {
+            tabContent[i].style.display = "none";
+            tabContent[i].classList.remove('active');
+        }
+
+        // Retirer la classe "active" de tous les boutons
+        const tabButtons = document.getElementsByClassName("tab-button");
+        for (let i = 0; i < tabButtons.length; i++) {
+            tabButtons[i].classList.remove("active");
+        }
+
+        // Afficher لonglet actuel وتطبيق الـ Flexbox عبر الكلاس active
+        document.getElementById(tabName).style.display = ""; // Le CSS se charge d'appliquer flex
+        document.getElementById(tabName).classList.add('active');
+        evt.currentTarget.classList.add("active");
+        
+        // Réinitialiser la recherche et afficher tous les modèles lors du changement
+        document.getElementById('searchInput').value = '';
+        const currentTemplates = document.getElementById(tabName).getElementsByClassName('issue-template');
+        for (let i = 0; i < currentTemplates.length; i++) {
+            currentTemplates[i].style.display = "";
+            currentTemplates[i].querySelectorAll('.template-details')[0].style.display = 'none'; // Fermer les détails
+            // Réinitialiser le contenu pour retirer le surlignage
+            let originalH3 = currentTemplates[i].querySelector('h3');
+            originalH3.innerHTML = originalH3.textContent; // Retirer le surlignage du titre
+        }
+    }
+
+    // Ouvrir l'onglet par défaut (ADSL) lors du chargement de la page
+    document.addEventListener("DOMContentLoaded", () => {
+        document.querySelector(".tab-button").click();
+    });
+
+    // ------------------------------------------------------------------
+    // Fonction de bascule/d'ouverture des détails du modèle (Toggle Details)
+    // ------------------------------------------------------------------
+    function toggleDetails(headingElement) {
+        const details = headingElement.nextElementSibling;
+        if (details.style.display === "block") {
+            details.style.display = "none";
+        } else {
+            // Fermer tous les autres détails ouverts في نفس التبويب النشط
+            const activeTab = headingElement.closest('.tab-content.active');
+            const allDetails = activeTab.querySelectorAll('.template-details');
+            allDetails.forEach(d => {
+                if (d !== details) {
+                    d.style.display = "none";
+                }
+            });
+            details.style.display = "block";
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Fonction de Copie (Copy Template) - المصححة لنسخ النص فقط
+    // ------------------------------------------------------------------
+    function copyTemplate(buttonElement) {
+        // 1. الحصول على العنصر الحاوي (template-details)
+        const templateDetailsDiv = buttonElement.closest('.template-details');
+        
+        // 2. البحث عن العنصر الذي يحتوي على النص الفعلي للقالب (span.template-text)
+        const textElement = templateDetailsDiv.querySelector('.template-text');
+        
+        if (!textElement) {
+            console.error('Text element not found!');
+            buttonElement.textContent = "Échec (Missing Text)";
+            setTimeout(() => {
+                buttonElement.textContent = "Copier le Modèle";
+            }, 1500);
+            return;
+        }
+
+        // 3. استخدام محتوى textContent للعنصر المستهدف فقط
+        const textToCopy = textElement.textContent.trim();
+
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            // Changer temporairement le texte du bouton pour confirmation
+            buttonElement.textContent = "Copié !";
+            setTimeout(() => {
+                buttonElement.textContent = "Copier le Modèle";
+            }, 1500);
+        }).catch(err => {
+            console.error('Échec de la copie du texte: ', err);
+            buttonElement.textContent = "Échec de la Copie";
+            setTimeout(() => {
+                buttonElement.textContent = "Copier le Modèle";
+            }, 1500);
+        });
+    }
+    
+    // ------------------------------------------------------------------
+    // دالة مساعدة لتنقية النص من الأحرف الخاصة (للتسامح مع الأخطاء الإملائية البسيطة)
+    // ------------------------------------------------------------------
+    function normalizeText(text) {
+        // تحويل إلى أحرف صغيرة (Lowercase)
+        text = text.toLowerCase();
+        // استبدال علامات التشكيل الفرنسية والخاصة
+        text = text.replace(/[àâä]/g, 'a');
+        text = text.replace(/[éèêë]/g, 'e');
+        text = text.replace(/[îï]/g, 'i');
+        text = text.replace(/[ôö]/g, 'o');
+        text = text.replace(/[ùûü]/g, 'u');
+        text = text.replace(/[ç]/g, 'c');
+        // إزالة علامات الترقيم أو الرموز التي قد لا تكون جزءًا من الكلمة
+        text = text.replace(/[^a-z0-9\s]/g, ''); // الاحتفاظ فقط بالأحرف الأبجدية، الأرقام، والمسافات
+        return text;
+    }
+
+    // ------------------------------------------------------------------
+    // وظيفة البحث المُعدّلة (Search Functionality)
+    // ------------------------------------------------------------------
+    function filterTemplates() {
+        const input = document.getElementById('searchInput');
+        const filter = input.value.trim();
+        const activeTab = document.querySelector('.tab-content.active');
+        if (!activeTab) return; // تأكد من وجود تبويب نشط
+
+        const templates = activeTab.getElementsByClassName('issue-template');
+        // تنقية كلمة البحث لتكون متسامحة مع الأخطاء البسيطة
+        const normalizedFilter = normalizeText(filter);
+        
+        for (let i = 0; i < templates.length; i++) {
+            const template = templates[i];
+            const h3 = template.getElementsByTagName('h3')[0];
+            const detailsDiv = template.getElementsByClassName('template-details')[0];
+            
+            // النص الأصلي للعنوان
+            const originalH3Text = h3.textContent.trim();
+            // النص المنقى للعنوان للمقارنة
+            const normalizedH3Text = normalizeText(originalH3Text);
+
+            // إعادة تعيين عنوان h3 لإزالة التظليل السابق
+            h3.innerHTML = originalH3Text; 
+            
+            // إخفاء التفاصيل لجميع القوالب
+            detailsDiv.style.display = "none"; 
+
+            if (filter.length > 0) { // يبدأ التصفية من الحرف الأول
+                
+                // البحث فقط في العنوان المنقى باستخدام الكلمة المنقاة
+                if (normalizedH3Text.includes(normalizedFilter)) {
+                    template.style.display = ""; // إظهار القالب
+                    
+                    // تظليل الكلمة في العنوان الأصلي
+                    // يجب أن يكون التظليل على النص الأصلي وليس المنقى
+                    const regex = new RegExp('(' + filter.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&') + ')', 'gi');
+                    h3.innerHTML = originalH3Text.replace(regex, '<span class="highlight">$1</span>');
+                    
+                    // إخفاء التفاصيل لجميع القوالب المطابقة للبحث
+                    detailsDiv.style.display = "none";
+                    
+                } else {
+                    template.style.display = "none"; // إخفاء النموذج
+                }
+            } else {
+                template.style.display = ""; // إظهار كل شيء إذا كان حقل البحث فارغاً
+            }
+        }
+    }
+
+</script>
+
+</body>
+</html>
